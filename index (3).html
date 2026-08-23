@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/dell/Downloads/my%20website/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parattu Group — Gravity, Cosmology &amp; Quantum Information | IIT Mandi</title>
+
+<!--
+  ============================================================
+  HOW TO ADD REAL PHOTOS LATER (no code editing needed):
+  1. Create a folder named "photos" in the same location as this
+     HTML file.
+  2. Drop image files into it using EXACTLY these names:
+       photos/krishnamohan-parattu.jpg   (PI)
+       photos/ajay-atwal.jpg
+       photos/vivek-iyyad.jpg
+       photos/thejas-nair.jpg
+       photos/himanshu-sharma.jpg
+       photos/sanatan-bharadwaj.jpg
+  3. Refresh the page. Each photo will automatically replace the
+     initials placeholder — nothing else needs to change.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Parattu Group — Gravity, Cosmology &amp; Quantum Information _ IIT Mandi_files/css2" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #090C14;
+    --bg-panel: #10152400;
+    --panel: #121729;
+    --panel-line: #232a44;
+    --horizon: #E8A94A;
+    --horizon-dim: #a97a3a;
+    --nebula: #8B7FE8;
+    --ink: #E7E9F3;
+    --ink-dim: #8891A8;
+    --ink-faint: #575f78;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--horizon); color:#0A0E1A; }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; }
+
+  /* subtle starfield backdrop */
+  .stars{
+    position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1px 1px at 70% 65%, rgba(255,255,255,.35), transparent),
+      radial-gradient(1.5px 1.5px at 85% 15%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,.3), transparent),
+      radial-gradient(1px 1px at 10% 60%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1.5px 1.5px at 55% 45%, rgba(255,255,255,.3), transparent),
+      radial-gradient(1px 1px at 92% 80%, rgba(255,255,255,.35), transparent);
+    background-size: 100% 100%;
+  }
+  .grain{
+    position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(9,12,20,.72);
+    border-bottom:1px solid var(--panel-line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .brand{ font-family:var(--serif); font-weight:600; font-size:1.05rem; letter-spacing:.01em; }
+  .brand span{ color:var(--horizon); }
+  .navlinks{ display:flex; gap:32px; font-size:.86rem; color:var(--ink-dim); }
+  .navlinks a{ transition:color .2s; }
+  .navlinks a:hover{ color:var(--horizon); }
+  .navlinks{ display:none; }
+  @media(min-width:760px){ .navlinks{ display:flex; } }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:68px;
+    overflow:hidden;
+  }
+  .horizon-graphic{
+    position:absolute;
+    right:-8%; top:50%; transform:translateY(-50%);
+    width:640px; height:640px;
+    pointer-events:none;
+    transition:transform .5s cubic-bezier(.22,.61,.36,1);
+  }
+  @media(max-width:900px){ .horizon-graphic{ opacity:.35; right:-30%; } }
+
+  .ring{
+    position:absolute; inset:0;
+    border-radius:50%;
+    border:1px solid rgba(232,169,74,.18);
+  }
+  .ring.r1{ inset:60px; animation: pulse 6s ease-in-out infinite, spin 40s linear infinite; border-style:dashed; }
+  .ring.r2{ inset:150px; animation: pulse 6s ease-in-out infinite .8s, spin 60s linear infinite reverse; border-color:rgba(139,127,232,.18); }
+  .ring.r3{ inset:240px; animation: pulse 6s ease-in-out infinite 1.6s, spin 90s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .horizon-core{
+    position:absolute; inset:280px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, rgba(232,169,74,.35), rgba(9,12,20,0) 70%);
+    filter:blur(2px);
+  }
+  .horizon-line{
+    position:absolute; left:0; right:0; top:50%;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--horizon) 40%, var(--horizon) 60%, transparent);
+    box-shadow:0 0 20px 1px var(--horizon);
+    animation: shimmer 4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:.55; }
+    50%{ opacity:1; }
+  }
+  @keyframes shimmer{
+    0%,100%{ opacity:.5; }
+    50%{ opacity:1; }
+  }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--horizon); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--horizon); display:inline-block; }
+
+  h1.title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    line-height:1.04;
+    max-width:780px;
+    letter-spacing:-.01em;
+  }
+  h1.title em{ font-style:italic; font-weight:300; color:var(--horizon); }
+
+  .hero-sub{
+    margin-top:26px; max-width:560px; font-size:1.08rem; color:var(--ink-dim);
+  }
+  .hero-cta{ margin-top:40px; display:flex; gap:18px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:.82rem; letter-spacing:.04em;
+    padding:13px 24px; border-radius:2px; border:1px solid var(--panel-line);
+    transition:.25s;
+  }
+  .btn.primary{ background:var(--horizon); color:#141018; border-color:var(--horizon); }
+  .btn.primary:hover{ background:#f3bd6a; }
+  .btn.ghost:hover{ border-color:var(--horizon); color:var(--horizon); }
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{ position:relative; padding:120px 0; border-top:1px solid var(--panel-line); }
+  .kicker{
+    font-family:var(--mono); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-faint); margin-bottom:14px;
+  }
+  h2.h{
+    font-family:var(--serif); font-weight:600; font-size:clamp(1.8rem,3.4vw,2.6rem);
+    letter-spacing:-.01em; max-width:640px; margin-bottom:20px;
+  }
+  .lede{ color:var(--ink-dim); max-width:640px; font-size:1.02rem; }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1fr; gap:56px; margin-top:56px;
+  }
+  @media(min-width:860px){ .about-grid{ grid-template-columns:280px 1fr; } }
+
+  .portrait{
+    position:relative; width:100%; aspect-ratio:4/5;
+    border-radius:4px; overflow:hidden;
+    background:linear-gradient(150deg, var(--panel), #1a2038);
+    border:1px solid var(--panel-line);
+  }
+  .portrait img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .portrait .initials{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-size:3.4rem; color:var(--ink-faint); font-weight:500;
+  }
+
+  .timeline{ margin-top:30px; display:grid; gap:0; }
+  .tl-row{
+    display:grid; grid-template-columns:130px 1fr; gap:20px;
+    padding:14px 0; border-top:1px solid var(--panel-line);
+    font-size:.92rem;
+  }
+  .tl-row:first-child{ border-top:none; }
+  .tl-year{ font-family:var(--mono); color:var(--horizon); font-size:.82rem; }
+  .tl-place{ color:var(--ink-dim); }
+
+  .stat-row{ display:flex; flex-wrap:wrap; gap:36px; margin-top:36px; }
+  .stat{ }
+  .stat .num{ font-family:var(--serif); font-size:1.8rem; color:var(--horizon); }
+  .stat .label{ font-size:.8rem; color:var(--ink-faint); margin-top:4px; }
+
+  /* ---------- DISTINCTIONS ---------- */
+  .distinction-grid{
+    display:grid; grid-template-columns:1fr; gap:1px;
+    background:var(--panel-line); margin-top:56px; border:1px solid var(--panel-line);
+  }
+  @media(min-width:640px){ .distinction-grid{ grid-template-columns:1fr 1fr; } }
+  @media(min-width:960px){ .distinction-grid{ grid-template-columns:1fr 1fr 1fr; } }
+  .dcard{
+    background:var(--bg); padding:32px; transition:transform .35s ease, background .35s ease;
+    transition-delay: var(--d, 0s);
+  }
+  .dcard:hover{ background:var(--panel); transform:translateY(-4px); }
+  .dfig{ font-family:var(--serif); font-size:2.2rem; color:var(--horizon); line-height:1; }
+  .dfig sup{ font-size:1rem; color:var(--ink-faint); margin-left:2px; }
+  .dfig .of{ font-size:1.1rem; color:var(--ink-faint); font-family:var(--sans); }
+  .dtitle{ margin-top:14px; font-size:.98rem; font-weight:500; }
+  .dsub{ margin-top:6px; font-size:.84rem; color:var(--ink-faint); }
+
+  .distinction-list{ margin-top:1px; border-top:1px solid var(--panel-line); }
+  .dl-row{
+    display:grid; grid-template-columns:140px 1fr; gap:24px;
+    padding:18px 0; border-bottom:1px solid var(--panel-line); font-size:.9rem;
+  }
+  .dl-row span:first-child{ font-family:var(--mono); color:var(--horizon); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; }
+  .dl-row span:last-child{ color:var(--ink-dim); }
+
+  /* ---------- RESEARCH CARDS ---------- */
+  .research-grid{
+    display:grid; grid-template-columns:1fr; gap:1px;
+    background:var(--panel-line); margin-top:56px; border:1px solid var(--panel-line);
+  }
+  @media(min-width:700px){ .research-grid{ grid-template-columns:1fr 1fr; } }
+  .rcard{ background:var(--bg); padding:36px; transition:transform .4s ease, background .4s ease; }
+  .rcard:hover{ background:var(--panel); transform:translateY(-4px); }
+  .rcard .rn{ font-family:var(--mono); font-size:.78rem; color:var(--ink-faint); transition:color .3s; }
+  .rcard:hover .rn{ color:var(--horizon); }
+  .rcard h3{ font-family:var(--serif); font-size:1.25rem; font-weight:600; margin:14px 0 10px; }
+  .rcard p{ color:var(--ink-dim); font-size:.94rem; }
+
+  .research-grid .rcard:nth-child(1){ transition-delay:0s; }
+  .research-grid .rcard:nth-child(2){ transition-delay:.08s; }
+  .research-grid .rcard:nth-child(3){ transition-delay:.16s; }
+  .research-grid .rcard:nth-child(4){ transition-delay:.24s; }
+  .member-grid .member:nth-child(1){ transition-delay:0s; }
+  .member-grid .member:nth-child(2){ transition-delay:.1s; }
+  .member-grid .member:nth-child(3){ transition-delay:.2s; }
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub{
+    display:grid; grid-template-columns:70px 1fr; gap:24px;
+    padding:22px 0; border-top:1px solid var(--panel-line);
+  }
+  .pub:last-of-type{ border-bottom:1px solid var(--panel-line); }
+  .pub-year{ font-family:var(--mono); color:var(--horizon); font-size:.86rem; padding-top:2px; }
+  .pub-title{ font-size:1.0rem; margin-bottom:6px; }
+  .pub-meta{ font-size:.84rem; color:var(--ink-faint); }
+  .pub-meta a{ color:var(--ink-dim); border-bottom:1px dotted var(--ink-faint); }
+  .pub-meta a:hover{ color:var(--horizon); border-color:var(--horizon); }
+  .pub-badge{
+    display:inline-block; margin-left:10px; font-size:.7rem; font-family:var(--mono);
+    color:#141018; background:var(--horizon); padding:2px 7px; border-radius:2px;
+  }
+
+  /* ---------- GROUP ---------- */
+  .group-lead{
+    display:flex; flex-wrap:wrap; gap:36px; align-items:center;
+    padding-bottom:56px; margin-bottom:56px; border-bottom:1px solid var(--panel-line);
+  }
+  .avatar{
+    position:relative; width:120px; height:120px; border-radius:50%; overflow:hidden; flex-shrink:0;
+    background:linear-gradient(150deg, var(--panel), #1a2038); border:1px solid var(--panel-line);
+  }
+  .avatar img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .avatar .initials{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-size:1.6rem; color:var(--ink-faint);
+  }
+  .group-lead h3{ font-family:var(--serif); font-size:1.5rem; margin-bottom:6px; }
+  .group-lead .role{ font-family:var(--mono); font-size:.8rem; color:var(--horizon); margin-bottom:10px; }
+  .group-lead p{ color:var(--ink-dim); max-width:520px; font-size:.95rem; }
+
+  .member-grid{ display:grid; grid-template-columns:1fr; gap:44px; }
+  @media(min-width:600px){ .member-grid{ grid-template-columns:1fr 1fr; } }
+  @media(min-width:900px){ .member-grid{ grid-template-columns:1fr 1fr 1fr; } }
+  .member{ text-align:left; }
+  .member .avatar{ width:96px; height:96px; margin-bottom:18px; }
+  .member h4{ font-family:var(--serif); font-size:1.15rem; margin-bottom:4px; }
+  .member .role{ font-family:var(--mono); font-size:.74rem; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; }
+  .member .focus{ margin-top:10px; font-size:.88rem; color:var(--ink-dim); font-style:italic; }
+
+  .group-subhead{
+    font-family:var(--mono); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink-faint); margin:64px 0 28px;
+  }
+
+  /* ---------- IIT MANDI ---------- */
+  .mandi{
+    display:grid; grid-template-columns:1fr; gap:48px; margin-top:48px;
+  }
+  @media(min-width:860px){ .mandi{ grid-template-columns:1.1fr .9fr; } }
+  .mandi-stats{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--panel-line); border:1px solid var(--panel-line); }
+  .mstat{ background:var(--bg); padding:24px; }
+  .mstat .num{ font-family:var(--serif); color:var(--horizon); font-size:1.6rem; }
+  .mstat .label{ font-size:.78rem; color:var(--ink-faint); margin-top:6px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr; gap:40px; margin-top:48px; }
+  @media(min-width:760px){ .contact-grid{ grid-template-columns:1fr 1fr; } }
+  .cline{ padding:16px 0; border-top:1px solid var(--panel-line); display:flex; justify-content:space-between; font-size:.92rem; }
+  .cline:last-child{ border-bottom:1px solid var(--panel-line); }
+  .cline .k{ color:var(--ink-faint); font-family:var(--mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; }
+  .cline a:hover{ color:var(--horizon); }
+
+  footer{ padding:40px 0; text-align:center; color:var(--ink-faint); font-size:.82rem; }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="grain"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Parattu <span>Group</span></div>
+    <div class="navlinks">
+      <a href="file:///C:/Users/dell/Downloads/my%20website/index.html#about">About</a>
+      <a href="file:///C:/Users/dell/Downloads/my%20website/index.html#distinctions">Distinctions</a>
+      <a href="file:///C:/Users/dell/Downloads/my%20website/index.html#research">Research</a>
+      <a href="file:///C:/Users/dell/Downloads/my%20website/index.html#publications">Publications</a>
+      <a href="file:///C:/Users/dell/Downloads/my%20website/index.html#group">Group</a>
+      <a href="file:///C:/Users/dell/Downloads/my%20website/index.html#mandi">IIT Mandi</a>
+      <a href="file:///C:/Users/dell/Downloads/my%20website/index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="horizon-graphic" style="transform: translateY(-50%);">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <div class="horizon-core"></div>
+    <div class="horizon-line"></div>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">School of Physical Sciences · IIT Mandi</div>
+    <h1 class="title">The geometry at the <em>edge</em> of spacetime.</h1>
+    <p class="hero-sub">The research group of Dr. Krishnamohan Parattu works at the intersection of gravity, cosmology, and quantum information — asking what happens at the null boundaries where classical spacetime meets its limits.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="file:///C:/Users/dell/Downloads/my%20website/index.html#research">Explore the research</a>
+      <a class="btn ghost" href="file:///C:/Users/dell/Downloads/my%20website/index.html#group">Meet the group</a>
+      <a class="btn ghost" href="file:///C:/Users/dell/Downloads/my%20website/krishnamohan-parattu-cv.pdf" target="_blank" rel="noopener">Download CV (PDF) ↓</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">Principal Investigator</div>
+    <h2 class="h">Dr. Krishnamohan Parattu</h2>
+    <p class="lede">Assistant Professor, School of Physical Sciences, IIT Mandi. A mathematical physicist working on the structure of gravitational actions, boundary terms for null surfaces, and the application of quantum information theory to cosmology.</p>
+
+    <div class="about-grid">
+      <div>
+        <div class="portrait reveal in">
+          <div class="initials">KP</div>
+          <img src="./Parattu Group — Gravity, Cosmology &amp; Quantum Information _ IIT Mandi_files/krishnamohan-parattu.jpg" alt="Dr. Krishnamohan Parattu" onerror="this.style.display=&#39;none&#39;">
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="num count" data-target="9">9</div><div class="label">Journal publications</div></div>
+          <div class="stat"><div class="num count" data-target="5">5</div><div class="label">Countries researched in</div></div>
+          <div class="stat"><div class="num count" data-target="683" data-suffix="+">683+</div><div class="label">Citations</div></div>
+        </div>
+      </div>
+      <div>
+        <p style="color:var(--ink-dim); max-width:600px;">
+          Dr. Parattu completed his PhD at IUCAA, Pune, in the theory of gravity under Prof. Thanu Padmanabhan, where his work centered on the structure of gravitational actions and boundary terms — including a widely-cited generalization to null boundaries, the light-front surfaces where classical notions of space and time break down. He topped his MSc Physics batch at IIT Bombay, earning the Institute Silver Medal, after ranking first in India in both the GATE and JEST national examinations.
+        </p>
+        <div class="timeline reveal in">
+          <div class="tl-row"><div class="tl-year">2023 —</div><div class="tl-place">Assistant Professor, School of Physical Sciences, IIT Mandi</div></div>
+          <div class="tl-row"><div class="tl-year">2018–21</div><div class="tl-place">Fondecyt Postdoctoral Fellow, PUCV, Valparaíso, Chile</div></div>
+          <div class="tl-row"><div class="tl-year">2018</div><div class="tl-place">DGAPA Postdoctoral Fellow, UNAM, Mexico City</div></div>
+          <div class="tl-row"><div class="tl-year">2016–18</div><div class="tl-place">SERB &amp; Institute Postdoctoral Fellow, IIT Madras</div></div>
+          <div class="tl-row"><div class="tl-year">2016</div><div class="tl-place">Visiting Postdoctoral Fellow, Perimeter Institute, Canada</div></div>
+          <div class="tl-row"><div class="tl-year">2010–15</div><div class="tl-place">PhD, IUCAA, Pune — advisor Prof. Thanu Padmanabhan</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="distinctions">
+  <div class="wrap">
+    <div class="kicker">Meritorious Career</div>
+    <h2 class="h">Every stage, at the very top.</h2>
+    <p class="lede">From school through his master's degree, Dr. Parattu's academic record was consistently ranked at or near the very top of the country — a run capped by an All-India Rank of 1 in two separate national entrance exams in the same year.</p>
+
+    <div class="distinction-grid">
+      <div class="dcard reveal in" style="--d:0s">
+        <div class="dfig"><span class="count" data-target="1">1</span><sup>st</sup></div>
+        <div class="dtitle">All-India Rank, GATE 2009</div>
+        <div class="dsub">National entrance exam for PhD admission in Physics at the IITs</div>
+      </div>
+      <div class="dcard reveal in" style="--d:.08s">
+        <div class="dfig"><span class="count" data-target="1">1</span><sup>st</sup></div>
+        <div class="dtitle">All-India Rank, JEST 2009</div>
+        <div class="dsub">Joint Entrance Screening Test — same year, same top rank</div>
+      </div>
+      <div class="dcard reveal in" style="--d:.16s">
+        <div class="dfig"><span class="count" data-target="15">15</span><sup>th</sup></div>
+        <div class="dtitle">All-India Rank, JAM 2007</div>
+        <div class="dsub">Joint Admission Test for MSc Physics at the IITs</div>
+      </div>
+      <div class="dcard reveal in" style="--d:.24s">
+        <div class="dfig"><span class="count" data-target="990">990</span><span class="of">/990</span></div>
+        <div class="dtitle">Physics GRE, 2009</div>
+        <div class="dsub">A near-perfect subject-test score</div>
+      </div>
+      <div class="dcard reveal in" style="--d:.32s">
+        <div class="dfig"><span class="count" data-target="1580">1580</span><span class="of">/1600</span></div>
+        <div class="dtitle">General GRE, 2009</div>
+        <div class="dsub">Verbal, quantitative and analytical writing</div>
+      </div>
+      <div class="dcard reveal in" style="--d:.4s">
+        <div class="dfig">🥈</div>
+        <div class="dtitle">Institute Silver Medal</div>
+        <div class="dsub">Topper, MSc Physics 2007–09 batch, IIT Bombay</div>
+      </div>
+    </div>
+
+    <div class="distinction-list reveal in">
+      <div class="dl-row"><span>School</span><span>Among the top 25 nationally in the National Science Olympiad; school topper in the science stream, CBSE Class XII</span></div>
+      <div class="dl-row"><span>Undergraduate</span><span>Selected for the Young Science Fellowship Programme at the Indian Institute of Science, Bangalore</span></div>
+      <div class="dl-row"><span>PhD</span><span>Qualified for a Junior Research Fellowship through the National Eligibility Test (NET); awarded the Shyama Prasad Mukherjee Fellowship, upgraded to Senior Research Fellow in 2014</span></div>
+    </div>
+
+    <div style="margin-top:44px;">
+      <a class="btn primary" href="file:///C:/Users/dell/Downloads/my%20website/krishnamohan-parattu-cv.pdf" target="_blank" rel="noopener">Read the full CV (PDF) ↓</a>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="kicker">Research Programme</div>
+    <h2 class="h">Where classical gravity stops making sense.</h2>
+    <p class="lede">The group's work spans four connected threads, unified by a mathematical-physics approach to the deep structure of physical theories.</p>
+
+    <div class="research-grid">
+      <div class="rcard reveal in">
+        <div class="rn">01</div>
+        <h3>Null Boundaries &amp; Gravitational Actions</h3>
+        <p>Deriving the boundary (surface) terms required in the gravitational action when the boundary itself is a null surface — a light front — extending results known for ordinary timelike and spacelike boundaries.</p>
+      </div>
+      <div class="rcard reveal in">
+        <div class="rn">02</div>
+        <h3>Lanczos–Lovelock Gravity</h3>
+        <p>Studying higher-dimensional generalizations of Einstein's general relativity, and how their boundary structure connects to horizon thermodynamics and the emergent gravity paradigm.</p>
+      </div>
+      <div class="rcard reveal in">
+        <div class="rn">03</div>
+        <h3>Quantum Information in Cosmology</h3>
+        <p>Applying tools from quantum information theory to cosmological scenarios — current work exploring what entanglement and decoherence can reveal about the early universe.</p>
+      </div>
+      <div class="rcard reveal in">
+        <div class="rn">04</div>
+        <h3>Foundations &amp; Particle Physics</h3>
+        <p>Earlier work on the quantum-to-classical transition, and on discrete flavor symmetries as a mechanism for neutrino mixing — the mathematical-physics thread that runs through the group's approach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="kicker">Selected Work</div>
+    <h2 class="h">Publications</h2>
+    <p class="lede">A selection of journal publications. Full list, citation metrics, and preprints on Google Scholar.</p>
+
+    <div style="margin-top:40px;">
+      <div class="pub reveal in">
+        <div class="pub-year">2019</div>
+        <div>
+          <div class="pub-title">Null boundary terms for Lanczos–Lovelock gravity <span class="pub-badge">Editor's Choice</span></div>
+          <div class="pub-meta">S. Chakraborty &amp; K. Parattu · Gen. Rel. Grav. 51, 23 · <a href="https://arxiv.org/abs/1806.08823" target="_blank" rel="noopener">arXiv:1806.08823</a></div>
+        </div>
+      </div>
+      <div class="pub reveal in">
+        <div class="pub-year">2017</div>
+        <div>
+          <div class="pub-title">A Novel Derivation of the Boundary Term for the Action in Lanczos-Lovelock Gravity</div>
+          <div class="pub-meta">S. Chakraborty, K. Parattu &amp; T. Padmanabhan · Gen. Rel. Grav. 49, 121 · <a href="https://arxiv.org/abs/1703.00624" target="_blank" rel="noopener">arXiv:1703.00624</a></div>
+        </div>
+      </div>
+      <div class="pub reveal in">
+        <div class="pub-year">2016</div>
+        <div>
+          <div class="pub-title">Variational Principle for Gravity with Null and Non-null Boundaries: A Unified Boundary Counter-term</div>
+          <div class="pub-meta">K. Parattu, S. Chakraborty &amp; T. Padmanabhan · Eur. Phys. J. C76, 129 · <a href="https://arxiv.org/abs/1602.07546" target="_blank" rel="noopener">arXiv:1602.07546</a></div>
+        </div>
+      </div>
+      <div class="pub reveal in">
+        <div class="pub-year">2016</div>
+        <div>
+          <div class="pub-title">A boundary term for the gravitational action with null boundaries</div>
+          <div class="pub-meta">K. Parattu, S. Chakraborty, B. R. Majhi &amp; T. Padmanabhan · Gen. Rel. Grav. 48, 94 · <a href="https://arxiv.org/abs/1501.01053" target="_blank" rel="noopener">arXiv:1501.01053</a></div>
+        </div>
+      </div>
+      <div class="pub reveal in">
+        <div class="pub-year">2015</div>
+        <div>
+          <div class="pub-title">Gravitational Field Equations near an Arbitrary Null Surface expressed as a Thermodynamic Identity</div>
+          <div class="pub-meta">S. Chakraborty, K. Parattu &amp; T. Padmanabhan · JHEP 10, 097 · <a href="https://arxiv.org/abs/1505.05297" target="_blank" rel="noopener">arXiv:1505.05297</a></div>
+        </div>
+      </div>
+      <div class="pub reveal in">
+        <div class="pub-year">2013</div>
+        <div>
+          <div class="pub-title">Structure of the gravitational action and its relation with horizon thermodynamics and emergent gravity paradigm</div>
+          <div class="pub-meta">K. Parattu, B. R. Majhi &amp; T. Padmanabhan · Phys. Rev. D87, 124011 · <a href="https://arxiv.org/abs/1303.1535" target="_blank" rel="noopener">arXiv:1303.1535</a></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:32px;">
+      <a class="btn ghost" href="https://scholar.google.com/citations?hl=en&amp;user=NDl2mooAAAAJ" target="_blank" rel="noopener">View full list on Google Scholar →</a>
+    </div>
+  </div>
+</section>
+
+<section id="group">
+  <div class="wrap">
+    <div class="kicker">The Group</div>
+    <h2 class="h">People</h2>
+    <p class="lede">A small, close-knit group working across theoretical gravity and quantum information.</p>
+
+    <div class="group-lead" style="margin-top:56px;">
+      <div class="avatar" style="width:120px; height:120px;">
+        <div class="initials">KP</div>
+        <img src="./Parattu Group — Gravity, Cosmology &amp; Quantum Information _ IIT Mandi_files/krishnamohan-parattu.jpg" alt="Dr. Krishnamohan Parattu" onerror="this.style.display=&#39;none&#39;">
+      </div>
+      <div>
+        <h3>Dr. Krishnamohan Parattu</h3>
+        <div class="role">Principal Investigator</div>
+        <p>Assistant Professor, School of Physical Sciences, IIT Mandi. Gravity, cosmology, quantum information theory.</p>
+      </div>
+    </div>
+
+    <div class="group-subhead">PhD Scholars</div>
+    <div class="member-grid">
+      <div class="member reveal in">
+        <div class="avatar"><div class="initials">AA</div><img src="./Parattu Group — Gravity, Cosmology &amp; Quantum Information _ IIT Mandi_files/ajay-atwal.jpg" alt="Ajay Atwal" onerror="this.style.display=&#39;none&#39;"></div>
+        <h4>Ajay Atwal</h4>
+        <div class="role">PhD Scholar</div>
+        <div class="focus">Research focus — add details</div>
+      </div>
+      <div class="member reveal in">
+        <div class="avatar"><div class="initials">VI</div><img src="./Parattu Group — Gravity, Cosmology &amp; Quantum Information _ IIT Mandi_files/vivek-iyyad.jpg" alt="Vivek Iyyad" onerror="this.style.display=&#39;none&#39;"></div>
+        <h4>Vivek Iyyad</h4>
+        <div class="role">PhD Scholar</div>
+        <div class="focus">Research focus — add details</div>
+      </div>
+      <div class="member reveal in">
+        <div class="avatar"><div class="initials">TN</div><img src="./Parattu Group — Gravity, Cosmology &amp; Quantum Information _ IIT Mandi_files/thejas-nair.jpg" alt="Thejas A. Nair" onerror="this.style.display=&#39;none&#39;"></div>
+        <h4>Thejas A. Nair</h4>
+        <div class="role">PhD Scholar</div>
+        <div class="focus">Research focus — add details</div>
+      </div>
+    </div>
+
+    <div class="group-subhead">Master's Students</div>
+    <div class="member-grid">
+      <div class="member reveal in">
+        <div class="avatar"><div class="initials">HS</div><img src="./Parattu Group — Gravity, Cosmology &amp; Quantum Information _ IIT Mandi_files/himanshu-sharma.jpg" alt="Himanshu Sharma" onerror="this.style.display=&#39;none&#39;"></div>
+        <h4>Himanshu Sharma</h4>
+        <div class="role">Master's Student</div>
+        <div class="focus">Research focus — noise in quantum telportation circuits</div>
+      </div>
+      <div class="member reveal in">
+        <div class="avatar"><div class="initials">SB</div><img src="./Parattu Group — Gravity, Cosmology &amp; Quantum Information _ IIT Mandi_files/sanatan-bharadwaj.jpg" alt="Sanatan Bharadwaj" onerror="this.style.display=&#39;none&#39;"></div>
+        <h4>Sanatan Bharadwaj</h4>
+        <div class="role">Master's Student</div>
+        <div class="focus">Research focus — unruh effect and quantum gravity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mandi">
+  <div class="wrap">
+    <div class="kicker">Home Institute</div>
+    <h2 class="h">IIT Mandi</h2>
+    <div class="mandi">
+      <p style="color:var(--ink-dim);">
+        The group is based at the Indian Institute of Technology Mandi, established in 2009 as one of the second generation of IITs. The campus sits in the Kamand Valley of Himachal Pradesh, split across North and South campuses along the Uhl River, ringed by pine-covered mountains and Himalayan views. The School of Physical Sciences runs research spanning atomic, condensed-matter, and gravitational physics, alongside undergraduate, postgraduate, and doctoral teaching programmes.
+      </p>
+      <div class="mandi-stats">
+        <div class="mstat"><div class="num">2009</div><div class="label">Institute established</div></div>
+        <div class="mstat"><div class="num">538</div><div class="label">Acres, Kamand Valley</div></div>
+        <div class="mstat"><div class="num">19+</div><div class="label">Faculty, School of Physical Sciences</div></div>
+        <div class="mstat"><div class="num">75+</div><div class="label">Research scholars, SPS</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="kicker">Get in Touch</div>
+    <h2 class="h">Contact</h2>
+    <div class="contact-grid">
+      <div>
+        <div class="cline"><span class="k">Email</span><a href="mailto:krishna@iitmandi">krishna@iitmandi.ac.in</a></div>
+        <div class="cline"><span class="k">Department</span><span>School of Physical Sciences, IIT Mandi</span></div>
+        <div class="cline"><span class="k">Address</span><span>Kamand, Mandi, Himachal Pradesh 175005</span></div>
+      </div>
+      <div>
+        <div class="cline"><span class="k">Google Scholar</span><a href="https://scholar.google.com/citations?hl=en&amp;user=NDl2mooAAAAJ" target="_blank" rel="noopener">View profile →</a></div>
+        <div class="cline"><span class="k">Personal site</span><a href="https://krishnamohan-parattu.weebly.com/" target="_blank" rel="noopener">Visit →</a></div>
+        <div class="cline"><span class="k">Institute</span><a href="https://iitmandi.ac.in/" target="_blank" rel="noopener">iitmandi.ac.in →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Parattu Group · School of Physical Sciences · IIT Mandi</div>
+</footer>
+
+<script>
+  // scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(el=>io.observe(el));
+
+  // count-up animation for stat / distinction numbers
+  function animateCount(el){
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3); // ease-out cubic
+      el.textContent = Math.round(target * eased) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const countEls = document.querySelectorAll('.count');
+  const countIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); countIO.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  countEls.forEach(el=>countIO.observe(el));
+
+  // gentle mouse parallax on the hero horizon graphic
+  const horizonGraphic = document.querySelector('.horizon-graphic');
+  const heroEl = document.querySelector('header.hero');
+  if(horizonGraphic && heroEl && matchMedia('(hover:hover)').matches){
+    heroEl.addEventListener('mousemove', (e)=>{
+      const rect = heroEl.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      horizonGraphic.style.transform = `translate(${x*-24}px, calc(-50% + ${y*-24}px))`;
+    });
+    heroEl.addEventListener('mouseleave', ()=>{
+      horizonGraphic.style.transform = 'translateY(-50%)';
+    });
+  }
+</script>
+
+
+</body></html>
